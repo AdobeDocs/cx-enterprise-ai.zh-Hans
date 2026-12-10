@@ -2,9 +2,9 @@
 title: CX Coworker Gateway中的会话上下文工具
 description: 了解为所有CX Coworker Gateway工具调用设置组织、沙盒和数据视图上下文的核心工具。
 hide: true
-source-git-commit: 1f9534bea8653a8dcf4dc89f5f7f2702477b6c97
+source-git-commit: 4058fa403acb42789b94bd6fd8625a198b0b32cf
 workflow-type: tm+mt
-source-wordcount: '656'
+source-wordcount: '653'
 ht-degree: 0%
 ---
 # Adobe CX Coworker Gateway中的会话上下文工具 {#mcp-core}
@@ -15,7 +15,7 @@ Adobe CX Coworker Gateway包括一组会话上下文工具，用于建立所有�
 
 CX Coworker网关将每个工具调用范围限定为一个活动的Adobe组织。 除此之外，上下文要求取决于产品：
 
-- **基于Experience Platform的产品** — [Real-Time CDP](rtcdp-mcp.md)、[Experience Platform](aep-mcp.md)和[Journey Optimizer](ajo-mcp.md)工具在Experience Platform沙盒中运行。 与`core-set_sandbox`的每个会话均设置一次沙盒；所有三个会话都共享该沙盒。
+- **基于Experience Platform的产品** — [!DNL Real-Time CDP]、[Experience Platform](aep-mcp.md)和[Journey Optimizer](ajo-mcp.md)工具在Experience Platform沙盒中运行。 与`core-set_sandbox`的每个会话均设置一次沙盒；所有三个会话都共享该沙盒。
 - **其他产品** — 未在Experience Platform上构建的产品不使用沙盒上下文。 例如，[Customer Journey Analytics](cja-mcp.md)工具针对数据视图进行解析，[Adobe Analytics](analytics-mcp.md)工具针对报表包进行解析。
 
 在会话开始时设置一次上下文 — 单个产品工具在会话期间不会切换组织、沙盒或数据视图。

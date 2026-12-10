@@ -1,10 +1,10 @@
 ---
 title: Adobe CX Coworker Gateway概述
-description: Adobe CX Coworker网关是适用于Adobe CX Enterprise的统一MCP，它为MCP客户端提供了到受支持的产品工具的单一连接。
+description: Adobe CX Coworker网关是适用于Adobe CX Enterprise的统一MCP，可为MCP客户端提供到受支持产品工具的单一连接。
 hide: true
-source-git-commit: 1f9534bea8653a8dcf4dc89f5f7f2702477b6c97
+source-git-commit: 4058fa403acb42789b94bd6fd8625a198b0b32cf
 workflow-type: tm+mt
-source-wordcount: '469'
+source-wordcount: '451'
 ht-degree: 3%
 ---
 # Adobe CX Coworker Gateway {#mcp-overview}
@@ -38,12 +38,11 @@ CX Coworker Gateway为CX Coworker Gateway产品工具提供了一个受管理的
 
 | 产品工具 | 通过端点公开的内容 | 可用性 | 文档 |
 | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Real-Time CDP** | 受众、目标、源、身份命名空间和激活运行状况（只读） | Beta 版 | [Real-Time CDP工具](rtcdp-mcp.md) |
-| **Experience Platform** | 架构、数据集、数据管理、查询服务、审核事件、可观察性指标和沙盒运行状况检查评估（只读） | Beta 版 | [Experience Platform工具](aep-mcp.md) |
-| **Journey Optimizer** | 营销活动、历程和渠道配置（只读）；内容模板、片段、登陆页面和内联消息内容（读写） | Beta 版 | [Journey Optimizer工具](ajo-mcp.md) |
+| **Experience Platform** | 架构、数据集、数据管理、查询服务、审核事件、可观察性指标和沙盒运行状况检查评估（只读） | Beta | [Experience Platform工具](aep-mcp.md) |
+| **Journey Optimizer** | 营销活动、历程和渠道配置（只读）；内容模板、片段、登陆页面和内联消息内容（读写） | Beta | [Journey Optimizer工具](ajo-mcp.md) |
 | **Customer Journey Analytics** | 数据视图、维度、量度、报表、区段、日期范围、项目和受众（读写） | 可用 | [Customer Journey Analytics工具](cja-mcp.md) |
 | **Adobe Analytics** | 报表包、维度、量度、报表、区段、日期范围和工作区项目（读取和写入支持的组件） | 可用 | [Adobe Analytics工具](analytics-mcp.md) |
-| **Workfront** | 项目、任务和审批工作流的工作管理工具 | 预览 | [Workfront MCP服务器](https://experienceleague.adobe.com/zh-hans/docs/workfront/using/basics/workfront-mcp-server/workfront-mcp-server-overview) |
+| **Workfront** | 项目、任务和审批工作流的工作管理工具 | 预览 | [Workfront MCP服务器](https://experienceleague.adobe.com/en/docs/workfront/using/basics/workfront-mcp-server/workfront-mcp-server-overview) |
 
 
 >[!NOTE]
