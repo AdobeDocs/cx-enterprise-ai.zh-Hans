@@ -4,26 +4,31 @@ title: Real-Time CDP MCP (Beta)
 description: 了解如何使用MCP服务器将Adobe Real-Time CDP连接到MCP客户端。
 feature: Integrations
 topic: Content Management, Artificial Intelligence
-badge: label="Beta 版" type="Informative"
+badge: label="Beta" type="Informative"
 role: User, Developer
 level: Beginner, Intermediate
 hide: true
-hidefromtoc: true
+hidefromtoc: yes
 index: false
-source-git-commit: 30f4d593bdec8cb45d10c4c49fac3dce16e8ca03
+source-git-commit: 34af113a5405888db1aa17642cc3771dc3faed90
 workflow-type: tm+mt
-source-wordcount: '2634'
+source-wordcount: '2288'
 ht-degree: 0%
-
 ---
-
 # Real-Time CDP MCP (Beta) {#rtcdp-mcp}
 
 您可以使用Adobe Real-Time CDP MCP集成通过纯语言提示查询受众、目标和激活运行状况，而无需编写API调用或导航产品屏幕。 此集成同时为Adobe Real-Time CDP和Adobe Real-Time CDP B2B edition客户提供服务，提供了一种对话式方式，以便从与MCP兼容的客户端检查支持的Real-Time CDP数据和工作流。 阅读本指南，了解集成的工作原理、您可以对其执行的操作以及如何入门。
 
+>[!IMPORTANT]
+>
+>[!DNL Real-Time CDP] MCPBeta于2027年1月31日结束。 在此日期之后，您无法再将MCP客户端连接到Beta服务器。
+>
+>若要继续使用[!DNL Real-Time CDP]，请使用[适用于AI平台的Adobe CX Enterprise Coworker](https://experienceleague.adobe.com/zh-hans/docs/coworker/content/ai-platforms){target="_blank"}。
+>查看[!DNL Claude]、[!DNL ChatGPT]或[!DNL Microsoft Copilot]的先决条件和设置说明。
+
 >[!AVAILABILITY]
 >
->Real-Time CDP MCP位于Beta中。 该功能和文档可能会发生更改。 Real-Time CDP MCP服务器作为&#x200B;**远程HTTP传输服务器**&#x200B;进行分发，用户可在支持的MCP客户端和应用程序平台（例如，[!DNL Claude]、[!DNL ChatGPT]、[!DNL Claude Code]、[!DNL Codex]、[!DNL Cursor]或[!DNL VS Code]）中安装和配置该服务器。 身份验证通过&#x200B;**基于浏览器的登录流程**&#x200B;来处理 — 当您的客户端首次连接到服务器时，它会打开您的默认浏览器，以便您可以使用您的Adobe凭据登录并授权访问。 请联系您的Adobe代表以访问此Beta计划。
+>[!DNL Real-Time CDP] MCP在Beta中一直到2027年1月31日为止。 该功能和文档可能会发生更改。 仅当您已经有权访问Beta服务器时，才使用这些说明。 您可以通过远程HTTP传输进行连接，并在浏览器中使用Adobe凭据登录。
 
 ## Beta、安全和法律声明 {#mcp-notices}
 
@@ -53,29 +58,6 @@ Real-Time CDP MCP服务器是&#x200B;**只读**&#x200B;监视和分类表面。 
 >
 >当前Beta中的所有工具均为&#x200B;**只读**。 不支持写入操作，包括创建、激活、更新或删除受众、目标或数据流。
 
-Beta版本包括以下18种工具：
-
-| 工具 | 描述 |
-| --- | --- |
-| `search_audiences` | 按名称、实体类型、生命周期状态、身份命名空间或来源列出和查找受众。 |
-| `preview_audience_membership` | 在将PQL或SDD区段表达式另存为受众之前，估计其大小。 |
-| `inspect_audience_evaluation_jobs` | 检索区段评估作业记录，以诊断批处理受众未刷新或确认最近评估历史记录的原因。 |
-| `inspect_audience_export_jobs` | 检索受众导出作业记录，以确认导出已完成或显示失败详细信息。 |
-| `search_destination_connectors` | 列出平台中可用的目标连接器类型（如[!DNL Amazon S3]、[!DNL Google Ads]、[!DNL Salesforce] CRM）。 |
-| `search_destination_accounts` | 列出经过身份验证的目标帐户 — 目标连接器类型的已配置实例。 |
-| `search_destination_input_connections` | 检索目标流的Experience Platform端输入 — 正在导出的受众或数据集。 |
-| `search_destination_output_connections` | 检索目标流的外部端点 — 目标路径、文件格式和投放配置。 |
-| `search_destination_flows` | 列出并检查已配置的目标激活流程，包括其状态、映射和计划。 |
-| `inspect_flow_runs` | 检索源和目标流的执行历史记录 — 状态、计时、记录计数和每次运行的失败详细信息。 |
-| `search_source_connectors` | 列出平台中可用的源连接器类型。 |
-| `search_source_accounts` | 列出经过身份验证的源帐户 — 源连接器类型的已配置实例。 |
-| `search_source_input_connections` | 检索源流的数据选择层 — 从帐户提取的内容。 |
-| `search_source_output_connections` | 检索源流的Experience Platform数据集目标 — 所摄取的数据将登陆的位置。 |
-| `search_source_flows` | 列出并检查配置的源摄取管道，包括其状态、映射和计划。 |
-| `search_identity_namespaces` | 列出沙盒中的身份命名空间定义 — 包括Adobe标准命名空间和自定义命名空间。 |
-| `search_merge_policies` | 列出合并策略记录，这些记录控制如何从配置文件片段中组合实时客户配置文件。 |
-| `search_organizations` | 列出经过身份验证的用户可访问的Adobe组织。 |
-
 ## 用例 {#mcp-use-cases}
 
 Real-Time CDP MCP服务器专为&#x200B;**监视和分类**&#x200B;而设计。 由于服务器使用ID而不是名称，因此典型的工作流以列表开头 — 让Claude向您显示可用的项目，选择所需的项目，然后使用它返回的ID提出后续问题。
@@ -101,28 +83,18 @@ Real-Time CDP MCP服务器专为&#x200B;**监视和分类**&#x200B;而设计。 
 | **列出合并策略** | “列出我的合并策略并显示默认策略。” |
 | **查找您的组织ID** | “列出我有权访问的Adobe组织。” |
 
-## 访问和启用 {#mcp-access}
+## Beta可用性 {#mcp-access}
 
->[!AVAILABILITY]
->
->Real-Time CDP MCP服务器位于Beta中，未开放进行自助注册。 仅通过邀请访问，并且需要在连接之前明确Adobe您的列入允许列表组织。
+[!DNL Real-Time CDP] MCPBeta于2027年1月31日结束。 这些连接说明适用于已拥有Beta访问权限的组织。
 
-要请求访问权限，请执行以下操作：
-
-1. 请联系您的Adobe客户代表（客户成功经理、技术客户经理或客户经理），并表达您对Real-Time CDP MCP Beta计划的兴趣。
-2. 您的Adobe代表将与产品团队协调以评估资格并启用您的组织ID。
-3. 启用后，您的Adobe代表将确认访问并提供任何其他入门培训材料。
-
->[!NOTE]
->
->只有明确启用的组织才能连接到Real-Time CDP MCP服务器。 尝试在启用之前连接将导致身份验证错误。
+若要继续使用[!DNL Real-Time CDP]，请查阅[同事先决条件和设置说明](https://experienceleague.adobe.com/zh-hans/docs/coworker/content/ai-platforms){target="_blank"}。
 
 ## 先决条件 {#mcp-prerequisites}
 
 在将Real-Time CDP MCP服务器连接到MCP客户端之前，请确保：
 
 * 您拥有有效的Real-Time CDP许可证。
-* 您的Adobe代表已为Beta计划启用Adobe组织（请参阅[访问和启用](#mcp-access)）。
+* 您已有权访问[!DNL Real-Time CDP] MCP Beta（请参阅[Beta可用性](#mcp-access)）。
 * 您有权访问支持的MCP客户端，如[!DNL Claude]、[!DNL ChatGPT]、[!DNL Claude Code]、[!DNL Codex]、[!DNL Cursor]或[!DNL VS Code]。
 * 您拥有组织ID以及要查询的沙盒的名称。
 * 您在Adobe Experience Platform中拥有查看受众、目标和流服务实体的必要权限。
@@ -195,7 +167,7 @@ https://rtcdp-mcp.adobe.io/mcp
 在[!DNL ChatGPT]中，将Real-Time CDP MCP服务器添加为&#x200B;**自定义连接器**：
 
 1. 导航到&#x200B;**设置→连接器**（或&#x200B;**设置→应用和连接器**，具体取决于您的计划）。
-2. 选择&#x200B;**添加连接器**&#x200B;并输入`https://rtcdp-mcp.adobe.io/mcp`作为服务器URL。
+2. Select **添加连接器**&#x200B;并输入`https://rtcdp-mcp.adobe.io/mcp`作为服务器URL。
 3. 保存连接器。 根据您的[!DNL ChatGPT]计划，此步骤可能需要&#x200B;**开发人员模式**&#x200B;或工作区管理员批准。
 4. 连接器启用后，在首次使用出现提示时，请通过Adobe浏览器登录进行身份验证。
 
@@ -204,8 +176,8 @@ https://rtcdp-mcp.adobe.io/mcp
 在光标中，将Real-Time CDP MCP服务器添加为远程MCP服务器：
 
 1. 打开&#x200B;**MCP**→设置。
-2. 选择&#x200B;**添加新服务器**&#x200B;并输入`https://rtcdp-mcp.adobe.io/mcp`作为服务器URL。
-3. 选择&#x200B;**connect**&#x200B;以触发基于浏览器的Adobe登录和身份验证。
+2. Select **添加新服务器**&#x200B;并输入`https://rtcdp-mcp.adobe.io/mcp`作为服务器URL。
+3. Select **连接**&#x200B;以触发基于浏览器的Adobe登录和身份验证。
 
 连接后，Real-Time CDP工具在Cursor的“编辑器”和“代理”模式下可用。
 
@@ -229,7 +201,7 @@ claude mcp add --transport http rtcdp https://rtcdp-mcp.adobe.io/mcp
 /mcp
 ```
 
-选择`rtcdp`服务器并在浏览器中完成Adobe登录流程。 如果您已在`claude.ai`中添加服务器，则当两者登录到同一帐户时，它可能会自动显示在Claude代码中。
+Select `rtcdp`服务器并在浏览器中完成Adobe登录流程。 如果您已在`claude.ai`中添加服务器，则当两者登录到同一帐户时，它可能会自动显示在Claude代码中。
 
 #### 法典
 
@@ -293,7 +265,7 @@ Real-Time CDP MCP服务器可与支持远程MCP服务器或自定义连接器的
 
 +++如何获取访问权限？
 
-只有在Beta期间受邀才能访问。 请联系您的Adobe客户代表（客户成功经理、技术客户经理或客户经理）以请求注册。 您的Adobe代表将与产品团队协调以启用您的组织。 有关详细信息，请参阅[访问和启用](#mcp-access)。
+若要继续使用[!DNL Real-Time CDP]，请使用[适用于AI平台的Adobe CX Enterprise Coworker](https://experienceleague.adobe.com/zh-hans/docs/coworker/content/ai-platforms){target="_blank"}。 查看其先决条件和设置说明。 MCPBeta将于2027年1月31日结束。
 +++
 
 +++身份验证如何工作？
