@@ -5,9 +5,9 @@ user-guide-description: 通过实际文档、实施指导和参考材料，了�
 description: 了解CX Enterprise中的人工智能工具。 在CX Enterprise中使用AI改善您的产品知识并获得运营见解。
 role: Admin,User,Developer,Leader
 dummy: true
-source-git-commit: 4d94fdf16646e0f79084447c53448358b788d461
+source-git-commit: 4058fa403acb42789b94bd6fd8625a198b0b32cf
 workflow-type: tm+mt
-source-wordcount: '219'
+source-wordcount: '215'
 ht-degree: 21%
 ---
 
@@ -50,7 +50,6 @@ ht-degree: 21%
     - {hide-from-toc}[安装CX Coworker Gateway](./mcp/install.md)
     - {hide-from-toc}[CX Coworker Gateway中的会话上下文工具](./mcp/context-tools.md)
   - 产品工具 {#mcp-product-tools}
-    - {hide-from-toc}[Real-Time CDP工具](./mcp/rtcdp-mcp.md)
     - {hide-from-toc}[Experience Platform工具](./mcp/aep-mcp.md)
     - {hide-from-toc}[Journey Optimizer工具](./mcp/ajo-mcp.md)
     - {hide-from-toc}[Customer Journey Analytics工具](./mcp/cja-mcp.md)
