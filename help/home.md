@@ -25,9 +25,9 @@ topic_v2:
     internal-label: Insights
   - id: f4e6943a-c91a-4134-a2c7-f4f20cfff2f0
     internal-label: Privacy
-source-git-commit: 4058fa403acb42789b94bd6fd8625a198b0b32cf
+source-git-commit: 42ebec1030b1b39bee8c9034ef3aae00c6ddf69b
 workflow-type: tm+mt
-source-wordcount: '797'
+source-wordcount: '800'
 ht-degree: 4%
 ---
 # CX Enterprise应用程序中的人工智能
@@ -72,6 +72,7 @@ Co-worker是AI Assistant的代理优先演变，可自动化客户体验和营�
 本指南中记录了以下Experience Platform代理：
 
 - [Audience 代理](./agents/audience.md)
+- [Data Insights Agent](./agents/cja-data-insights-agent.md)
 - [Experimentation Agent](./agents/agent-experiment.md)
 - [字段发现代理](./agents/field-discovery-agent.md)
 - [Journey Agent](./agents/ajo-agent.md)
