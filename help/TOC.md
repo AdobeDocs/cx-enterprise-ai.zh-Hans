@@ -5,9 +5,9 @@ user-guide-description: 通过实际文档、实施指导和参考材料，了�
 description: 了解CX Enterprise中的人工智能工具。 在CX Enterprise中使用AI改善您的产品知识并获得运营见解。
 role: Admin,User,Developer,Leader
 dummy: true
-source-git-commit: 42ebec1030b1b39bee8c9034ef3aae00c6ddf69b
+source-git-commit: 2b5555458ed26c91138e264161038793510ac3a2
 workflow-type: tm+mt
-source-wordcount: '218'
+source-wordcount: '215'
 ht-degree: 21%
 ---
 
@@ -36,7 +36,6 @@ ht-degree: 21%
   - [字段发现代理](./agents/field-discovery-agent.md)
   - [Journey Agent](./agents/ajo-agent.md)
   - [产品支持代理](./agents/product-support.md)
-  - [SQL数据准备](./agents/sql-data-prep.md)
   - [Adobe Marketing Agent for Microsoft 365 Copilot](./agents/ama-ms.md)
   - [通知代理](./agents/notifications.md)
   - [同事试用版](./agents/trial.md)
