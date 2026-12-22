@@ -62,4 +62,4 @@ ht-degree: 0%
 >
 >Journey Agent已弃用，并由Adobe CX Enterprise Coworker取代。 不再维护此页面。
 
-要使用自然语言在Adobe Journey Optimizer中创建、分析和优化历程，请改为参阅Journey Optimizer中的[同事](https://experienceleague.adobe.com/en/docs/journey-optimizer/using/coworker/coworker){target="_blank"}文档。 有关同事聊天界面的导览，请参阅[同事聊天用户界面指南](https://experienceleague.adobe.com/en/docs/coworker/content/chat/ui-guide){target="_blank"}。
+要使用自然语言在Adobe Journey Optimizer中创建、分析和优化历程，请改为参阅Journey Optimizer中的[同事](https://experienceleague.adobe.com/zh-hans/docs/journey-optimizer/using/coworker/coworker){target="_blank"}文档。 有关同事聊天界面的导览，请参阅[同事聊天用户界面指南](https://experienceleague.adobe.com/zh-hans/docs/coworker/content/chat/ui-guide){target="_blank"}。
