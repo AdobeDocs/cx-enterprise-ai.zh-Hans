@@ -5,9 +5,9 @@ user-guide-description: 通过实际文档、实施指导和参考材料，了�
 description: 了解CX Enterprise中的人工智能工具。 在CX Enterprise中使用AI改善您的产品知识并获得运营见解。
 role: Admin,User,Developer,Leader
 dummy: true
-source-git-commit: 2b5555458ed26c91138e264161038793510ac3a2
+source-git-commit: 85d8985cddbfadf6a215f4d1f00ca44fcbe22dfb
 workflow-type: tm+mt
-source-wordcount: '215'
+source-wordcount: '216'
 ht-degree: 21%
 ---
 
@@ -31,7 +31,7 @@ ht-degree: 21%
   - [Agent Orchestrator](./agents/agent-orchestrator.md)
   - [Audience 代理](./agents/audience.md)
   - [Data Insights Agent](./agents/cja-data-insights-agent.md)
-  - [数据管理代理](./agents/data-management.md)
+  - [数据管理代理技能](./agents/data-management.md)
   - [试验代理](./agents/agent-experiment.md)
   - [字段发现代理](./agents/field-discovery-agent.md)
   - [Journey Agent](./agents/ajo-agent.md)
